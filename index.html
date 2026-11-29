@@ -23,7 +23,8 @@
     .hero p { color: #46566f; line-height: 1.6; max-width: 500px; }
     section { scroll-margin-top: 28px; }
     h2 { margin: 45px 0 20px; font-size: 1.6rem; }
-    .product { max-width: 570px; display: flex; gap: 25px; background: #fff; border: 1px solid #e4e9f1; border-radius: 16px; padding: 22px; box-shadow: 0 9px 30px rgba(15, 36, 70, .05); }
+    .product { display: flex; gap: 25px; background: #fff; border: 1px solid #e4e9f1; border-radius: 16px; padding: 22px; box-shadow: 0 9px 30px rgba(15, 36, 70, .05); }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .product-art { display: flex; justify-content: center; align-items: center; width: 155px; min-height: 155px; background: #eaf2ff; border-radius: 12px; font-size: 5rem; flex-shrink: 0; }
     .product-info p { color: #5b6980; }
     .category { text-transform: uppercase; font-size: .77rem; font-weight: 700; letter-spacing: .09em; }
@@ -50,26 +51,50 @@
     <section id="home" class="hero">
       <div class="eyebrow">Welcome to Northstar</div>
       <h1>Everyday essentials, made simple.</h1>
-      <p>Explore our featured product. This starter shop will gain interactive shopping features in a future project week.</p>
+      <p>Explore our selection of footwear and snacks. Use the browser console to try the shopping cart functions for this assignment.</p>
     </section>
 
     <section id="shop" aria-labelledby="shop-heading">
-      <h2 id="shop-heading">Featured Product</h2>
-      <article class="product">
-        <div class="product-art" role="img" aria-label="Headphones illustration">🎧</div>
-        <div class="product-info">
-          <p class="category">Electronics</p>
-          <h3>Wireless Headphones</h3>
-          <p>Comfortable wireless audio for work, music, and gaming.</p>
-          <p class="price">$79.99</p>
-          <p class="stock">● In stock</p>
-        </div>
-      </article>
+      <h2 id="shop-heading">Our Products</h2>
+      <div class="products">
+        <article class="product">
+          <div class="product-art" role="img" aria-label="Running shoes">👟</div>
+          <div class="product-info">
+            <p class="category">Footwear</p><h3>Running Shoes</h3>
+            <p>Comfortable shoes for everyday movement.</p>
+            <p class="price">$64.99</p><p class="stock">● In stock</p>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art" role="img" aria-label="Canvas sneakers">👟</div>
+          <div class="product-info">
+            <p class="category">Footwear</p><h3>Canvas Sneakers</h3>
+            <p>Classic casual sneakers.</p>
+            <p class="price">$39.99</p><p class="stock" style="color:#b42318 !important">● Out of stock</p>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art" role="img" aria-label="Granola bars">🍫</div>
+          <div class="product-info">
+            <p class="category">Food</p><h3>Granola Bars</h3>
+            <p>Easy snacks for busy days.</p>
+            <p class="price">$5.49</p><p class="stock">● In stock</p>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art" role="img" aria-label="Trail mix">🥜</div>
+          <div class="product-info">
+            <p class="category">Food</p><h3>Trail Mix</h3>
+            <p>A convenient mix for on-the-go snacking.</p>
+            <p class="price">$7.99</p><p class="stock">● In stock</p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="cart" aria-labelledby="cart-heading">
       <h2 id="cart-heading">Your Cart</h2>
-      <p class="note">Your cart is currently empty. Cart functionality will be added in Week 3.</p>
+      <p class="note">The cart starts empty. Use <code>addToCart("Running Shoes")</code> and <code>viewCart()</code> in your browser console to test the JavaScript functions.</p>
     </section>
   </main>
   <footer>© 2026 Northstar Shop · JavaScript Online Shop Project</footer>
