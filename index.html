@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A simple online shop built for a JavaScript course project.">
-  <title>Northstar Shop | Home</title>
+  <meta name="description" content="Northstar Shop, a JavaScript online shop class project.">
+  <title>Northstar Shop | Online Shop</title>
   <style>
-    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; }
+    :root { font-family: Arial, Helvetica, sans-serif; color-scheme: light; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #f6f8fb; color: #1d2939; }
     header { background: #12223b; color: #fff; }
-    .nav { max-width: 1050px; margin: auto; min-height: 76px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: .02em; }
+    .nav { max-width: 1050px; min-height: 76px; padding: 16px 24px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-size: 1.3rem; font-weight: 800; }
     nav { display: flex; flex-wrap: wrap; gap: 22px; }
     nav a { color: #eaf0fc; text-decoration: none; font-weight: 600; }
     nav a:hover, nav a:focus-visible { text-decoration: underline; }
@@ -20,20 +20,31 @@
     .hero { padding: 55px 46px; background: linear-gradient(120deg, #deedff, #f2eaff); border-radius: 20px; }
     .eyebrow { color: #425b85; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
     h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; line-height: 1.12; margin: 14px 0; }
-    .hero p { color: #46566f; line-height: 1.6; max-width: 500px; }
-    section { scroll-margin-top: 28px; }
+    .hero p { color: #46566f; line-height: 1.6; max-width: 560px; }
     h2 { margin: 45px 0 20px; font-size: 1.6rem; }
-    .product { display: flex; gap: 25px; background: #fff; border: 1px solid #e4e9f1; border-radius: 16px; padding: 22px; box-shadow: 0 9px 30px rgba(15, 36, 70, .05); }
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .product-art { display: flex; justify-content: center; align-items: center; width: 155px; min-height: 155px; background: #eaf2ff; border-radius: 12px; font-size: 5rem; flex-shrink: 0; }
-    .product-info p { color: #5b6980; }
-    .category { text-transform: uppercase; font-size: .77rem; font-weight: 700; letter-spacing: .09em; }
-    .price { font-size: 1.5rem; font-weight: 800; color: #142743 !important; }
-    .stock { font-size: .9rem; font-weight: 700; color: #16734a !important; }
+    section { scroll-margin-top: 28px; }
+    #category-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+    .filter-btn, .add-btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; border-radius: 9px; padding: 11px 17px; }
+    .filter-btn { background: #e6ecf6; color: #233851; }
+    .filter-btn.active, .filter-btn:hover { background: #12223b; color: white; }
+    .filter-btn:focus-visible, .add-btn:focus-visible { outline: 3px solid #e1a92c; outline-offset: 3px; }
+    #product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .product { background: white; border: 1px solid #e4e9f1; border-radius: 16px; padding: 22px; box-shadow: 0 9px 30px rgba(15, 36, 70, .05); display: flex; flex-direction: column; }
+    .product-art { display: flex; justify-content: center; align-items: center; min-height: 140px; background: #eaf2ff; border-radius: 12px; font-size: 4.4rem; }
+    .category { color: #5b6980; text-transform: uppercase; font-size: .77rem; font-weight: 700; letter-spacing: .09em; }
+    .product h3 { margin: 2px 0 12px; }
+    .price { font-size: 1.5rem; font-weight: 800; color: #142743; margin: 0 0 12px; }
+    .stock { font-size: .9rem; font-weight: 700; color: #16734a; }
+    .stock.unavailable { color: #b42318; }
+    .add-btn { margin-top: auto; background: #2357a4; color: white; }
+    .add-btn:hover:not(:disabled) { background: #173c76; }
+    .add-btn:disabled { background: #d7deea; color: #5e6b7d; cursor: not-allowed; }
     .note { color: #65738a; line-height: 1.5; }
+    #cart-feedback { min-height: 1.5em; font-weight: 700; color: #16734a; }
     footer { background: #12223b; color: #d5deec; text-align: center; padding: 25px 16px; }
-    @media (max-width: 560px) { .nav { align-items: flex-start; flex-direction: column; } .hero { padding: 36px 25px; } .product { flex-direction: column; } .product-art { width: 100%; } }
+    @media (max-width: 560px) { .nav { align-items: flex-start; flex-direction: column; } .hero { padding: 36px 25px; } }
   </style>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header>
@@ -42,62 +53,28 @@
       <nav aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#shop">Shop</a>
-        <a href="#cart">Cart <span id="cart-count">0</span></a>
+        <a href="#cart">Cart <span id="cart-count" aria-label="Items in cart">0</span></a>
       </nav>
     </div>
   </header>
-
   <main>
     <section id="home" class="hero">
       <div class="eyebrow">Welcome to Northstar</div>
       <h1>Everyday essentials, made simple.</h1>
-      <p>Explore our selection of footwear and snacks. Use the browser console to try the shopping cart functions for this assignment.</p>
+      <p>Explore our footwear and snacks, filter by category, and add available products to your cart.</p>
     </section>
-
     <section id="shop" aria-labelledby="shop-heading">
       <h2 id="shop-heading">Our Products</h2>
-      <div class="products">
-        <article class="product">
-          <div class="product-art" role="img" aria-label="Running shoes">👟</div>
-          <div class="product-info">
-            <p class="category">Footwear</p><h3>Running Shoes</h3>
-            <p>Comfortable shoes for everyday movement.</p>
-            <p class="price">$64.99</p><p class="stock">● In stock</p>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art" role="img" aria-label="Canvas sneakers">👟</div>
-          <div class="product-info">
-            <p class="category">Footwear</p><h3>Canvas Sneakers</h3>
-            <p>Classic casual sneakers.</p>
-            <p class="price">$39.99</p><p class="stock" style="color:#b42318 !important">● Out of stock</p>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art" role="img" aria-label="Granola bars">🍫</div>
-          <div class="product-info">
-            <p class="category">Food</p><h3>Granola Bars</h3>
-            <p>Easy snacks for busy days.</p>
-            <p class="price">$5.49</p><p class="stock">● In stock</p>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art" role="img" aria-label="Trail mix">🥜</div>
-          <div class="product-info">
-            <p class="category">Food</p><h3>Trail Mix</h3>
-            <p>A convenient mix for on-the-go snacking.</p>
-            <p class="price">$7.99</p><p class="stock">● In stock</p>
-          </div>
-        </article>
-      </div>
+      <!-- JavaScript generates the category buttons and product cards below. -->
+      <div id="category-filters" aria-label="Filter products by category"></div>
+      <div id="product-grid"></div>
     </section>
-
     <section id="cart" aria-labelledby="cart-heading">
       <h2 id="cart-heading">Your Cart</h2>
-      <p class="note">The cart starts empty. Use <code>addToCart("Running Shoes")</code> and <code>viewCart()</code> in your browser console to test the JavaScript functions.</p>
+      <p class="note">Your cart count is displayed in the navigation bar. Open DevTools and run <code>viewCart()</code> to see the items and total price.</p>
+      <p id="cart-feedback" role="status" aria-live="polite"></p>
     </section>
   </main>
   <footer>© 2026 Northstar Shop · JavaScript Online Shop Project</footer>
-  <script src="app.js"></script>
 </body>
 </html>
